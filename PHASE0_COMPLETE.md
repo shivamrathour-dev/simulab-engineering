@@ -278,9 +278,7 @@ simulab-engineering/
 
 ### Terminal 1: Backend Development Server
 ```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --app-dir backend --reload
 ```
 **Expected:** Backend runs at http://127.0.0.1:8000
 
@@ -347,14 +345,12 @@ Phase 0 is complete. The project is now ready for Phase 1 implementation:
 
 ### Backend
 ```powershell
-# Activate virtual environment
-cd backend
-.\.venv\Scripts\Activate.ps1
-
-# Run dev server
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+# Run dev server (from repository root)
+python -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
 
 # Run tests
+cd backend
+.\.venv\Scripts\Activate.ps1
 pytest -v
 pytest --cov=simulation_engine --cov=app
 

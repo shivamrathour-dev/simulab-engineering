@@ -46,9 +46,11 @@ python -m venv .venv
 pip install --upgrade pip
 pip install -r requirements.txt
 pip install -r requirements-dev.txt
+```
 
-# Start backend server
-uvicorn app.main:app --reload
+**Start backend server (from repository root):**
+```powershell
+python -m uvicorn app.main:app --app-dir backend --reload
 ```
 
 Backend runs at: http://127.0.0.1:8000
@@ -71,9 +73,7 @@ Frontend runs at: http://localhost:5173
 
 **Terminal 1 (Backend):**
 ```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --app-dir backend --reload
 ```
 
 **Terminal 2 (Frontend):**

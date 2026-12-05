@@ -18,9 +18,7 @@ See README.md for backend and frontend setup.
 
 Terminal 1 (Backend):
 ```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --app-dir backend --reload
 ```
 
 Terminal 2 (Frontend):
